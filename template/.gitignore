@@ -1,0 +1,2 @@
+# build.sh template parts are source: override the build/ rule in the root .gitignore
+!/build/
