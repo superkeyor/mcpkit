@@ -2,6 +2,6 @@
   "name": "@superkeyor/mcpkit-catalog",
   "private": true,
   "dependencies": {
-    "add-mcp": "2.6.1"
+    "add-mcp": "2.8.0"
   }
 }

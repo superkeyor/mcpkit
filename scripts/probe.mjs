@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const upstream = createRequire(require.resolve('add-mcp/package.json'));
-const toml = upstream('@iarna/toml'), yaml = upstream('yaml'), jsonc = upstream('jsonc-parser');
+const toml = upstream('smol-toml'), yaml = upstream('yaml'), jsonc = upstream('jsonc-parser');
 const cli = require.resolve('add-mcp/package.json').replace(/package\.json$/, 'dist/index.js');
 const reviewed = JSON.parse(readFileSync(new URL('../reviewed.json', import.meta.url)));
 const home = mkdtempSync(path.join(tmpdir(), 'catalog-probe-'));
@@ -22,7 +22,8 @@ function install(id,name) {
 }
 function parse(file,format) {
     const text = readFileSync(file,'utf8');
-    if (format==='toml') return toml.parse(text);
+    // smol-toml returns null-prototype tables, which strict deepEqual rejects.
+    if (format==='toml') return structuredClone(toml.parse(text));
     if (format.startsWith('yaml')) return yaml.parse(text);
     const errors=[]; const data=jsonc.parse(text,errors,{allowTrailingComma:true}); assert.equal(errors.length,0); return data;
 }
