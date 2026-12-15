@@ -1,8 +1,12 @@
 {
   "schema": 1,
-  "upstream": "2.6.1",
+  "upstream": "2.8.0",
   "platforms": {
     "darwin": {
+      "amp": {
+        "label": "Amp",
+        "review": "Dynamic config resolution needs review"
+      },
       "antigravity": {
         "label": "Antigravity",
         "bins": [
@@ -76,6 +80,10 @@
         "key": "mcpServers",
         "format": "json",
         "shape": "standard"
+      },
+      "devin": {
+        "label": "Devin",
+        "review": "Dynamic config resolution needs review"
       },
       "factory-droid": {
         "label": "Factory Droid",
@@ -174,6 +182,10 @@
         "label": "MCPorter",
         "review": "Dynamic config resolution needs review"
       },
+      "openclaw": {
+        "label": "OpenClaw",
+        "review": "Dynamic config resolution needs review"
+      },
       "opencode": {
         "label": "OpenCode",
         "bins": [
@@ -202,6 +214,10 @@
       }
     },
     "windows": {
+      "amp": {
+        "label": "Amp",
+        "review": "Dynamic config resolution needs review"
+      },
       "antigravity": {
         "label": "Antigravity",
         "bins": [
@@ -275,6 +291,10 @@
         "key": "mcpServers",
         "format": "json",
         "shape": "standard"
+      },
+      "devin": {
+        "label": "Devin",
+        "review": "Dynamic config resolution needs review"
       },
       "factory-droid": {
         "label": "Factory Droid",
@@ -373,6 +393,10 @@
         "label": "MCPorter",
         "review": "Dynamic config resolution needs review"
       },
+      "openclaw": {
+        "label": "OpenClaw",
+        "review": "Dynamic config resolution needs review"
+      },
       "opencode": {
         "label": "OpenCode",
         "bins": [
@@ -401,6 +425,10 @@
       }
     },
     "linux": {
+      "amp": {
+        "label": "Amp",
+        "review": "Dynamic config resolution needs review"
+      },
       "antigravity": {
         "label": "Antigravity",
         "bins": [
@@ -474,6 +502,10 @@
         "key": "mcpServers",
         "format": "json",
         "shape": "standard"
+      },
+      "devin": {
+        "label": "Devin",
+        "review": "Dynamic config resolution needs review"
       },
       "factory-droid": {
         "label": "Factory Droid",
@@ -570,6 +602,10 @@
       },
       "mcporter": {
         "label": "MCPorter",
+        "review": "Dynamic config resolution needs review"
+      },
+      "openclaw": {
+        "label": "OpenClaw",
         "review": "Dynamic config resolution needs review"
       },
       "opencode": {
