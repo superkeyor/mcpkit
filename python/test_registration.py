@@ -52,7 +52,7 @@ class RegistrationTest(unittest.TestCase):
         self.assertNotIn("enabled", doc["mcp"]["servers"]["demo"])
 
     def test_offline_bundle(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"HOME": folder, "USERPROFILE": folder}):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"HOME": folder, "USERPROFILE": folder, "PATH": folder}):
             with patch("mcpkit.cli.download", side_effect=AssertionError("unexpected network")):
                 self.assertEqual(add("demo", ["demo", "mcp"], ["cursor", "--offline"], BUNDLE), 0)
             file = Path(folder) / ".cursor" / "mcp.json"
@@ -104,7 +104,7 @@ class RegistrationTest(unittest.TestCase):
             self.assertFalse(path.parent.exists())
 
     def test_remove_command(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"HOME": folder, "USERPROFILE": folder}):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"HOME": folder, "USERPROFILE": folder, "PATH": folder}):
             with patch("mcpkit.cli.download", side_effect=AssertionError("unexpected network")):
                 self.assertEqual(add("demo", ["demo", "mcp"], ["cursor", "--offline"], BUNDLE), 0)
                 file = Path(folder) / ".cursor" / "mcp.json"

@@ -19,7 +19,7 @@ class DoctorTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.home = Path(folder.name)
-        env = {k: folder.name for k in ("HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "XDG_CACHE_HOME", "XDG_CONFIG_HOME")}
+        env = {k: folder.name for k in ("HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "PATH")}
         env.update(dict.fromkeys(("CODEX_HOME", "HERMES_HOME", "KIMI_CODE_HOME", "GROK_HOME", "COPILOT_HOME"), ""))
         for p in (patch.dict(os.environ, env), patch("mcpkit.cli.download", side_effect=OSError("offline"))):
             p.start()

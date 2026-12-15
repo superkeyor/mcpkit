@@ -570,6 +570,7 @@ pub(crate) mod tests {
                 "APPDATA",
                 "XDG_CACHE_HOME",
                 "XDG_CONFIG_HOME",
+                "PATH",
             ] {
                 std::env::set_var(k, home.path());
             }

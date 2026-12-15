@@ -17,12 +17,12 @@ type offline struct{}
 
 func (offline) RoundTrip(*http.Request) (*http.Response, error) { return nil, errors.New("offline") }
 
-// fixture gives a temporary home where only Cursor is detected, and a tool with
+// fixture gives a temporary home, also the whole PATH, where only Cursor is detected, and a tool with
 // one fixable check (backend) and one the user must fix (permission).
 func fixture(t *testing.T) (home string, tool Tool, backend *bool) {
 	t.Helper()
 	home = t.TempDir()
-	for _, k := range []string{"HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "XDG_CACHE_HOME", "XDG_CONFIG_HOME"} {
+	for _, k := range []string{"HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "PATH"} {
 		t.Setenv(k, home)
 	}
 	for _, k := range []string{"CODEX_HOME", "HERMES_HOME", "KIMI_CODE_HOME", "GROK_HOME", "COPILOT_HOME"} {
