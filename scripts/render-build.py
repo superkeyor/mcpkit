@@ -11,6 +11,8 @@ from tempfile import NamedTemporaryFile
 PROFILES = Path(__file__).resolve().parents[1] / "template" / "build"
 SOURCE = "https://raw.githubusercontent.com/superkeyor/dockerapp/main/build.sh"
 BLOCK = re.compile(r"^# @build (\w+)\n(.*?)^# @end \1\n", re.MULTILINE | re.DOTALL)
+# The install location: DEPLOY_PATH="${NAME_DEPLOY-default}", or DEPLOY_DIR in the Rust profile.
+DEPLOY = re.compile(r'^(DEPLOY_(?:PATH|DIR)="\$\{\w+-)([^"}\n]*)(\}")', re.MULTILINE)
 VISIBILITIES = ("local", "private", "public")
 
 
@@ -25,6 +27,16 @@ def visibility_default(script):
         if match and match[1] in VISIBILITIES:
             return match[1]
     return None
+
+
+def keep_deploy(script, existing):
+    """Carry the existing script's default install location over to the new one."""
+    new, old = DEPLOY.search(script), DEPLOY.search(existing)
+    if new and old:
+        return script[:new.start(2)] + old[2] + script[new.end(2):]
+    if new and re.search(r"^DEPLOY_(?:PATH|DIR)=", existing, re.MULTILINE):
+        raise ValueError("cannot read the existing deploy default; write it as in the profile, then refresh")
+    return script
 
 
 def render(template, profile, name, visibility):
@@ -85,6 +97,8 @@ def main():
     )
     script = render(template, (PROFILES / (args.profile + ".inc")).read_text(), args.name,
                     args.repo_visibility or previous)
+    if existing is not None:
+        script = keep_deploy(script, existing)
     subprocess.run(["bash", "-n"], input=script, text=True, check=True)
     if existing == script and os.access(args.output, os.X_OK):
         return

@@ -45,7 +45,7 @@ Notes:
     1. Stages run in this order: test, build, deploy, commit, tag, push, release. All are on by default (switches at the top of the script), so a plain ./build.sh really commits and tags: try -n first.
     2. The version is decided before any stage: --version, else the latest git tag bumped by one patch (patch 9 rolls to the next minor: 0.1.9 -> 0.2.0; minor 9 and patch 9 to the next major; first release 0.1.0). Nothing is bumped when HEAD is tagged and the tree is clean.
     3. test runs scripts/check.sh. build makes static CGO_ENABLED=0 binaries dist/mcptemplate-<os>-<arch> (.exe on Windows) for linux amd64/arm64, windows amd64/arm64 and darwin arm64, plus dist/SHA256SUMS, stamped with the version.
-    4. deploy copies dist/mcptemplate-darwin-arm64 to $MCPTEMPLATE_DEPLOY (empty, the default, skips) on macOS arm64 hosts only, and skips an identical file. A running `mcptemplate mcp` keeps its old binary until its MCP client restarts it.
+    4. deploy copies dist/mcptemplate-darwin-arm64 to $MCPTEMPLATE_DEPLOY, or to the default set in DEPLOY_PATH at the top of the script (empty skips), on macOS arm64 hosts only, and skips an identical file. A running `mcptemplate mcp` keeps its old binary until its MCP client restarts it.
     5. REPO_VISIBILITY=--local skips push and release; --private or --public creates the GitHub repo on the first push.
     6. Every stage skips work that is already done, so a failed run can simply be repeated.
     7. Before test and build, the latest mcpkit release (github.com/superkeyor/mcpkit, its newest tag) is fetched straight from GitHub into go.mod; the commit records it. MCPKIT_UPDATE=false keeps the version in go.mod (offline, or testing an unreleased mcpkit).

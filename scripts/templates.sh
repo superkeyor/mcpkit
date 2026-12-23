@@ -37,6 +37,12 @@ for lang in "${langs[@]}"; do
             # go mod tidy needs the replace first: let new.sh's own attempt fail quietly.
             "$root/template/new.sh" go demo "$dest" --mcpkit v0.0.0 2>/dev/null
             (cd "$dest" && go mod edit -replace "github.com/superkeyor/mcpkit=$root" && go mod tidy && scripts/check.sh)
+            # A refresh keeps the project's own install location.
+            perl -pi -e 's#^(DEPLOY_PATH="\$\{DEMO_DEPLOY-)#$1\$HOME/bin/demo#' "$dest/build.sh"
+            "$root/scripts/render-build.py" go demo "$dest/build.sh"
+            grep -Fx 'DEPLOY_PATH="${DEMO_DEPLOY-$HOME/bin/demo}"' "$dest/build.sh" >/dev/null
+            # The version set by build.sh reaches the program.
+            [[ "$(cd "$dest" && go run -ldflags "-X main.version=1.2.3" . version)" == "demo 1.2.3" ]]
             ;;
         rust)
             "$root/template/new.sh" rust demo "$dest" --mcpkit v0.0.0

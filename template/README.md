@@ -25,6 +25,17 @@ For an existing project, keep using its checked-in build script. desk (Rust), wb
 
 Exit status everywhere: 0 ok, 1 failure, 2 usage, 3 setup still needs the user.
 
+## Layout
+
+The root holds only docs, build and configuration files, and at most one small source file that starts the program. The code goes in the language's usual folder:
+
+| | Go | Python | Rust |
+|---|---|---|---|
+| Code | `app/` | `NAME/` | `src/` |
+| Tests | beside the code (`app/*_test.go`) | `tests/` | `tests/` |
+| Starts the program | `main.go` (also holds the version `build.sh` sets) | `[project.scripts]` in `pyproject.toml` | `src/main.rs` |
+| Builds the guide in | `docs/embed.go`, as Go cannot embed files from a parent folder | package data | `src/guide.rs` |
+
 ## Per language
 
 | | Go | Python | Rust |
@@ -46,4 +57,4 @@ scripts/render-build.py rust notes ../notes/build.sh
 
 Refresh replaces the specified file. Put custom build changes in the profile before refreshing and review the generated diff before committing. Pass `--template PATH` to render against a local dockerapp checkout.
 
-Refresh preserves the existing script's recognized `REPO_VISIBILITY` default. To set it explicitly, pass `--repo-visibility local|private|public` to the renderer or to `new.sh`. The renderer reports an explicit change and requires the flag if it cannot read the existing default.
+Refresh preserves the existing script's recognized `REPO_VISIBILITY` and install location (`DEPLOY_PATH`, in Rust `DEPLOY_DIR`) defaults. To set the visibility explicitly, pass `--repo-visibility local|private|public` to the renderer or to `new.sh`. The renderer reports an explicit change and requires the flag if it cannot read the existing default.
