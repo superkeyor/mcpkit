@@ -1,5 +1,8 @@
 name: Test registration
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: ['**']  # not tags: a release pushes main and its tag, which would test the same commit twice
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
